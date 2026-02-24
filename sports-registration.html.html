@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+<title>Ethan Henderson Sports Regisration </title>
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background-color: navajowhite;
+color: #1f2937;
+}
+.container {
+max-width:950px;          /* centered container w/ max width */
+    margin:30px auto;
+    background:#ffffff;       /* main content area */
+    padding:24px;             /* padding */
+    border-radius:12px; 
+box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+}
+h1 {
+text-align: center;
+color: #0b6aa2;
+margin: 0 0 18px 0;
+}
+h2 {
+margin: 26px 0 10px 0;
+color: #111827;
+}
+.note {
+margin-top: 8px;
+font-size: 13px;
+color: #6b7280;
+text-align: center;
+}
+/* Table styling */
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+border: 1px solid #cbd5e1;
+padding: 10px;
+text-align: left;
+font-size: 14px;
+}
+th {
+background-color: #e6f2fa;
+font-weight: 700;
+}
+tbody tr:nth-child(even) {
+background-color: #f8fafc;
+}
+/* Form styling */
+form {
+margin-top: 12px;
+}
+.row2 {
+display: grid;
+grid-template-columns: 1fr;
+gap: 12px;
+}
+@media (min-width: 760px) {
+.row2 {
+grid-template-columns: 1fr 1fr;
+}
+}
+label {
+display: block;
+margin-top: 12px;
+font-weight: 700;
+font-size: 13px;
+}
+input, select {
+width: 100%;
+box-sizing: border-box;
+padding: 9px 10px;
+margin-top: 6px;
+border-radius: 8px;
+border: 1px solid #cbd5e1;
+font-size: 14px;
+outline: none;
+}
+input:focus, select:focus {
+border-color: #0b6aa2;
+box-shadow: 0 0 0 3px rgba(11, 106, 162, 0.15);
+}
+.groupBox {
+margin-top: 14px;
+padding: 12px;
+border: 1px solid #e5e7eb;
+border-radius: 10px;
+background-color: #f9fafb;
+}
+.groupTitle {
+font-weight: 800;
+margin-bottom: 10px;
+font-size: 13px;
+}
+.inline {
+display: flex;
+flex-wrap: wrap;
+gap: 10px 18px;
+align-items: center;
+}
+.inline label {
+margin: 0;
+font-weight: 600;
+display: flex;
+gap: 8px;
+align-items: center;
+}
+.inline input[type="radio"],
+.inline input[type="checkbox"] {
+width: auto;
+margin: 0;
+}
+/* Buttons */
+.buttons {
+margin-top: 16px;
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+input[type="submit"], input[type="reset"] {
+border: none;
+border-radius: 10px;
+padding: 10px 14px;
+font-weight: 800;
+cursor: pointer;
+font-size: 14px;
+}
+input[type="submit"] {
+background-color: #0b6aa2;
+color: white;
+}
+input[type="submit"]:hover {
+background-color: #084d78;
+}
+input[type="reset"] {
+background-color: #6b7280;
+color: white;
+}
+input[type="reset"]:hover {
+background-color: #4b5563;
+}
+/* Validation messages */
+.msg {
+display: none;
+margin-top: 12px;
+padding: 10px 12px;
+border-radius: 10px;
+font-size: 13px;
+line-height: 1.35;
+}
+.msg.error {
+display: none;
+background-color: rgba(220, 38, 38, 0.10);
+border: 1px solid rgba(220, 38, 38, 0.25);
+color: #7f1d1d;
+}
+.msg.ok {
+display: none;
+background-color: rgba(16, 185, 129, 0.12);
+border: 1px solid rgba(16, 185, 129, 0.25);
+color: #065f46;
+}
+.small {
+font-size: 12px;
+color: #6b7280;
+margin-top: 6px;
+}
+</style>
+
+</head>
+
+<body>
+    <div class="container">
+<h2>Upcoming Events</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Museum Opening</td><td>April 2, 2026</td><td>3:00 AM</td><td>City Center</td></tr>
+      <tr><td>Amusement Park Ride</td><td>March, 2026</td><td>11:00 PM</td><td>CSUDH Campus</td></tr>
+      <tr><td>Mall Shopping</td><td>January, 2066</td><td>8 AM</td><td>Shopping Plaza</td></tr>
+      <tr><td>Donation</td><td>July 30, 2026</td><td>7 AM</td><td>CSUDH Campus</td></tr>
+    </tbody>
+  </table>
+
+<h2>Event Registration</h2>
+<form action="/submit-registration" method="POST">
+    <p>
+        <label for="fullname">Full Name (Required):</label><br>
+        <input type="text" id="fullname" name="fullname" required>
+    </p>
+    <p>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required>
+    </p>
+    <p>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required>
+    </p>
+    <p>
+        <label for="confirmPassword">Confirm Password:</label><br>
+        <input type="password" id="confirmPassword" name="confirmPassword" required>
+    </p>
+    <p>
+        <label for="age">Age (16-80):</label><br>
+        <input type="number" id="age" name="age" min="16" max="80" required>
+    </p>
+
+    <p>
+        <label>Ticket Type:</label><br>
+        <input type="radio" id="standard" name="ticketType" value="standard" checked>
+        <label for="standard">Standard</label>
+        <input type="radio" id="vip" name="ticketType" value="vip">
+        <label for="vip">VIP</label>
+        <input type="radio" id="student" name="ticketType" value="student">
+        <label for="student">Student</label>
+    </p>
+
+    <p>
+        <label>Extra Options:</label><br>
+        <input type="checkbox" id="parking" name="extras" value="parking">
+        <label for="parking">Parking</label><br>
+        <input type="checkbox" id="meal" name="extras" value="meal">
+        <label for="meal">Meal</label><br>
+        <input type="checkbox" id="merch" name="extras" value="merch">
+        <label for="merch">Merchandise</label>
+    </p>
+
+    <p>
+        <label for="country">Country:</label><br>
+        <select id="country" name="country">
+            <option value="usa">USA</option>
+            <option value="germany">Germany</option>
+            <option value="russia">Russia</option>
+            <option value="pakistan">Pakistan</option>
+            <option value="china">China</option>
+        </select>
+    </p>
+
+    <p>
+        <label for="eventDate">Event Date:</label>
+        <input type="date" id="eventDate" name="eventDate" required>
+    </p>
+    <br>
+    <p>
+        <label for="arrivalTime">Arrival Time:</label><br>
+        <input type="time" id="arrivalTime" name="arrivalTime" required>
+    </p>
+
+    <button type="submit">Submit Form</button>
+    <button type="reset">Reset Form</button>
+</form>
+
+
+
+</div>
+</body>
+</html>
